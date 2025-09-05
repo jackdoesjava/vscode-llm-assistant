@@ -1,15 +1,40 @@
+// src/test/suite/extension.test.ts
+
 import * as assert from 'assert';
-
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
 import * as vscode from 'vscode';
-// import * as myExtension from '../../extension';
 
-suite('Extension Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
+const EXTENSION_ID = 'localLlmCopilot';
 
-	test('Sample test', () => {
-		assert.strictEqual(-1, [1, 2, 3].indexOf(5));
-		assert.strictEqual(-1, [1, 2, 3].indexOf(0));
-	});
+suite('Local LLM Copilot Extension Suite', () => {
+    let extension: vscode.Extension<any>;
+
+    suiteSetup(async () => {
+        console.log('Starting Local LLM Copilot extension tests...');
+        extension = vscode.extensions.getExtension(EXTENSION_ID)!;
+        await extension.activate();
+        await new Promise(resolve => setTimeout(resolve, 100));
+    });
+
+    suiteTeardown(() => {
+        console.log('All tests finished.');
+    });
+
+    test('Extension should be present and active', () => {
+        assert.ok(extension, 'Extension is not found.');
+        assert.strictEqual(extension.isActive, true, 'Extension is not active.');
+    });
+
+    test('All commands should be registered', async () => {
+        const allCommands = await vscode.commands.getCommands(true);
+
+        const expectedCommands = [
+            'localLlmCopilot.enable',
+            'localLlmCopilot.disable',
+            'localLlmCopilot.testConnection',
+        ];
+        
+        expectedCommands.forEach(command => {
+            assert.ok(allCommands.includes(command), `Command "${command}" was not registered.`);
+        });
+    });
 });

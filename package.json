@@ -1,21 +1,20 @@
 {
     "name": "local-llm-copilot",
     "displayName": "Local LLM Copilot",
-    "description": "AI-powered code completion using local LLM models",
+    "description": "AI-powered code completion and chat using local LLM models.",
     "version": "1.0.0",
     "publisher": "devbanukotte",
     "repository": {
-            "type": "git",
-            "url": "https://github.com/Avenger435/local-llm-copilot.git"
-        },
-    "icon": "./images/icon.jpg",
+        "type": "git",
+        "url": "https://github.com/jackdoesjava/vscode-llm-assistant.git"
+    },
+    "icon": "./images/icon.png",
     "engines": {
         "vscode": "^1.99.3"
     },
     "categories": [
-        "Machine Learning",
-        "Snippets",
-        "Other"
+        "Programming Languages",
+        "AI"
     ],
     "keywords": [
         "ai",
@@ -24,10 +23,13 @@
         "local",
         "code completion",
         "ollama",
-        "lm studio"
+        "lm studio",
+        "privacy",
+        "offline"
     ],
     "activationEvents": [
-        "onStartupFinished"
+        "onStartupFinished",
+        "onView:localLLMCopilotView"
     ],
     "main": "./out/extension.js",
     "contributes": {
@@ -46,6 +48,11 @@
                 "command": "localLlmCopilot.testConnection",
                 "title": "Test Connection",
                 "category": "Local LLM Copilot"
+            },
+            {
+                "command": "localLlmCopilot.openPanel",
+                "title": "Show Panel",
+                "category": "Local LLM Copilot"
             }
         ],
         "configuration": {
@@ -54,45 +61,45 @@
                 "localLlmCopilot.enabled": {
                     "type": "boolean",
                     "default": true,
-                    "description": "Enable/disable Local LLM Copilot"
+                    "description": "Enable/disable Local LLM Copilot."
                 },
                 "localLlmCopilot.apiUrl": {
                     "type": "string",
                     "default": "http://localhost:11434",
-                    "description": "URL of your local LLM API server"
+                    "description": "URL of your local LLM API server."
                 },
                 "localLlmCopilot.model": {
                     "type": "string",
                     "default": "codellama:7b",
-                    "description": "Model name to use for completions"
+                    "description": "Model name to use for completions."
                 },
                 "localLlmCopilot.maxTokens": {
                     "type": "number",
                     "default": 100,
                     "minimum": 10,
                     "maximum": 1000,
-                    "description": "Maximum number of tokens to generate"
+                    "description": "Maximum number of tokens to generate."
                 },
                 "localLlmCopilot.temperature": {
                     "type": "number",
                     "default": 0.2,
                     "minimum": 0,
                     "maximum": 1,
-                    "description": "Temperature for text generation (0.0 = deterministic, 1.0 = creative)"
+                    "description": "Temperature for text generation (0.0 = deterministic, 1.0 = creative)."
                 },
                 "localLlmCopilot.contextLines": {
                     "type": "number",
                     "default": 50,
                     "minimum": 5,
                     "maximum": 200,
-                    "description": "Number of lines before cursor to include as context"
+                    "description": "Number of lines before cursor to include as context."
                 },
                 "localLlmCopilot.debounceMs": {
                     "type": "number",
                     "default": 300,
                     "minimum": 100,
                     "maximum": 2000,
-                    "description": "Delay in milliseconds before triggering completion"
+                    "description": "Delay in milliseconds before triggering completion."
                 }
             }
         },
@@ -113,23 +120,13 @@
                     "name": "Copilot Panel"
                 }
             ]
-        }
-    },
-    "dependencies": {
-        "@vscode/vsce": "^3.5.0",
-        "axios": "^1.10.0",
-        "types": "^0.1.1",
-        "typescript": "^5.8.3"
-    },
-    "devDependencies": {
-        "@types/mocha": "^10.0.10",
-        "@types/node": "^24.0.3",
-        "@types/vscode": "^1.99.3"
-    },
-    "scripts": {
-        "compile": "tsc",
-        "watch": "tsc -w",
-        "package": "vsce package"
-    },
-    "license": "MIT"
+        },
+        "keybindings": [
+            {
+                "command": "localLlmCopilot.openPanel",
+                "key": "ctrl+alt+L",
+                "when": "editorTextFocus"
+            }
+        ]
+    }
 }

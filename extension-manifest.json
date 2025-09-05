@@ -1,95 +1,132 @@
 {
     "name": "local-llm-copilot",
     "displayName": "Local LLM Copilot",
-    "description": "AI-powered code completion using local LLM models",
+    "description": "AI-powered code completion and chat using local LLM models.",
     "version": "1.0.0",
-    "publisher": "local-llm-copilot",
+    "publisher": "devbanukotte",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Avenger435/local-llm-copilot.git"
+    },
+    "icon": "./images/icon.png",
     "engines": {
-      "vscode": "^1.74.0"
+        "vscode": "^1.99.3"
     },
     "categories": [
-      "Machine Learning",
-      "Snippets",
-      "Other"
+        "Programming Languages",
+        "AI"
     ],
     "keywords": [
-      "ai",
-      "copilot",
-      "llm",
-      "local",
-      "code completion",
-      "ollama",
-      "lm studio"
+        "ai",
+        "copilot",
+        "llm",
+        "local",
+        "code completion",
+        "ollama",
+        "lm studio",
+        "privacy",
+        "offline"
     ],
     "activationEvents": [
-      "onStartupFinished"
+        "onStartupFinished",
+        "onView:localLLMCopilotView"
     ],
     "main": "./out/extension.js",
     "contributes": {
-      "commands": [
-        {
-          "command": "localLlmCopilot.enable",
-          "title": "Enable",
-          "category": "Local LLM Copilot"
+        "commands": [
+            {
+                "command": "localLlmCopilot.enable",
+                "title": "Enable",
+                "category": "Local LLM Copilot"
+            },
+            {
+                "command": "localLlmCopilot.disable",
+                "title": "Disable",
+                "category": "Local LLM Copilot"
+            },
+            {
+                "command": "localLlmCopilot.testConnection",
+                "title": "Test Connection",
+                "category": "Local LLM Copilot"
+            },
+            {
+                "command": "localLlmCopilot.openPanel",
+                "title": "Show Panel",
+                "category": "Local LLM Copilot"
+            }
+        ],
+        "configuration": {
+            "title": "Local LLM Copilot",
+            "properties": {
+                "localLlmCopilot.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable/disable Local LLM Copilot."
+                },
+                "localLlmCopilot.apiUrl": {
+                    "type": "string",
+                    "default": "http://localhost:11434",
+                    "description": "URL of your local LLM API server."
+                },
+                "localLlmCopilot.model": {
+                    "type": "string",
+                    "default": "codellama:7b",
+                    "description": "Model name to use for completions."
+                },
+                "localLlmCopilot.maxTokens": {
+                    "type": "number",
+                    "default": 100,
+                    "minimum": 10,
+                    "maximum": 1000,
+                    "description": "Maximum number of tokens to generate."
+                },
+                "localLlmCopilot.temperature": {
+                    "type": "number",
+                    "default": 0.2,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Temperature for text generation (0.0 = deterministic, 1.0 = creative)."
+                },
+                "localLlmCopilot.contextLines": {
+                    "type": "number",
+                    "default": 50,
+                    "minimum": 5,
+                    "maximum": 200,
+                    "description": "Number of lines before cursor to include as context."
+                },
+                "localLlmCopilot.debounceMs": {
+                    "type": "number",
+                    "default": 300,
+                    "minimum": 100,
+                    "maximum": 2000,
+                    "description": "Delay in milliseconds before triggering completion."
+                }
+            }
         },
-        {
-          "command": "localLlmCopilot.disable",
-          "title": "Disable",
-          "category": "Local LLM Copilot"
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "localLLMCopilot",
+                    "title": "Local LLM Copilot",
+                    "icon": "images/llama.png"
+                }
+            ]
         },
-        {
-          "command": "localLlmCopilot.testConnection",
-          "title": "Test Connection",
-          "category": "Local LLM Copilot"
-        }
-      ],
-      "configuration": {
-        "title": "Local LLM Copilot",
-        "properties": {
-          "localLlmCopilot.enabled": {
-            "type": "boolean",
-            "default": true,
-            "description": "Enable/disable Local LLM Copilot"
-          },
-          "localLlmCopilot.apiUrl": {
-            "type": "string",
-            "default": "http://localhost:11434",
-            "description": "URL of your local LLM API server"
-          },
-          "localLlmCopilot.model": {
-            "type": "string",
-            "default": "codellama:7b",
-            "description": "Model name to use for completions"
-          },
-          "localLlmCopilot.maxTokens": {
-            "type": "number",
-            "default": 100,
-            "minimum": 10,
-            "maximum": 1000,
-            "description": "Maximum number of tokens to generate"
-          },
-          "localLlmCopilot.temperature": {
-            "type": "number",
-            "default": 0.2,
-            "minimum": 0.0,
-            "maximum": 1.0,
-            "description": "Temperature for text generation (0.0 = deterministic, 1.0 = creative)"
-          },
-          "localLlmCopilot.contextLines": {
-            "type": "number",
-            "default": 50,
-            "minimum": 5,
-            "maximum": 200,
-            "description": "Number of lines before cursor to include as context"
-          },
-          "localLlmCopilot.debounceMs": {
-            "type": "number",
-            "default": 300,
-            "minimum": 100,
-            "maximum": 2000,
-            "description": "Delay in milliseconds before triggering completion"
-          }
-        }
-      }
+        "views": {
+            "localLLMCopilot": [
+                {
+                    "type": "webview",
+                    "id": "localLLMCopilotView",
+                    "name": "Copilot Panel"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "localLlmCopilot.openPanel",
+                "key": "ctrl+alt+L",
+                "when": "editorTextFocus"
+            }
+        ]
     }
-  }
+}

@@ -1,116 +1,87 @@
 # Local LLM Copilot
 
-A VSCode extension that provides AI-powered code completion using local LLM models, similar to GitHub Copilot but running entirely on your local machine.
+An advanced VS Code extension that provides powerful, privacy-focused code completion by running entirely on your local machine. Powered by a flexible, modular architecture, it's a fast and secure alternative to cloud-based solutions.
 
-## Features
+---
 
-- 🤖 AI-powered code completion using local LLMs
-- 🔒 Complete privacy - all processing happens locally
-- 🛠️ Support for multiple LLM backends (Ollama, LM Studio, etc.)
-- 🎯 Context-aware suggestions based on surrounding code
-- ⚡ Fast, real-time completions with debouncing
-- 🌍 Support for 20+ programming languages
+## 🚀 Quick Start
 
-## Supported LLM Backends
+1.  **Set up your LLM server**. We recommend **Ollama**:
+    - Install Ollama from [ollama.ai](https://ollama.ai/).
+    - Pull a code-focused model: `ollama pull codellama:7b`.
+2.  **Install the extension**. Install it from the VS Code Marketplace or load it in development mode.
+3.  **Start Coding!** The extension will automatically connect to Ollama and provide intelligent code completions.
 
-- **Ollama** (default) - Easy to use, runs on localhost:11434
-- **LM Studio** - User-friendly interface, runs on localhost:1234
-- **Any OpenAI-compatible API** - Custom endpoints
+---
 
-## Installation
+## ✨ Features
 
-1. Install the extension from the VSCode marketplace (coming soon)
-2. Set up your local LLM server (see setup instructions below)
-3. Configure the extension settings
-4. Start coding with AI assistance!
+### Core Functionality
 
-## Quick Setup
+- **AI-Powered Code Completion**: Generate high-quality code suggestions with your own local Large Language Models (LLMs).
+- **Complete Privacy**: Your code never leaves your machine. All processing is done locally, ensuring maximum security and confidentiality.
+- **Multi-Backend Support**: Seamlessly switch between popular backends like **Ollama**, **LM Studio**, and any **OpenAI-compatible API**.
+- **Context-Aware Suggestions**: The extension intelligently analyzes your surrounding code to provide highly relevant and accurate completions.
+- **Real-time Performance**: Optimized with smart debouncing and cancellation to provide a smooth, responsive user experience.
+- **Broad Language Support**: Works with over 20 programming languages, from TypeScript and Python to Rust and C#.
 
-### Using Ollama (Recommended)
+### Architectural Highlights
 
-1. Install Ollama from [ollama.ai](https://ollama.ai/)
-2. Pull a code model:
-   ```bash
-   ollama pull codellama:7b
-   # or for better performance with more resources:
-   ollama pull codellama:13b
-   ```
-3. The extension will automatically connect to Ollama on `http://localhost:11434`
+- **Modular Design**: A clean, scalable architecture with dedicated modules for configuration (`Config`), completion logic (`CompletionProvider`), and a custom user interface (`WebviewViewProvider`).
+- **Robust Lifecycle Management**: The extension's state and resource cleanup are centrally managed by the **`ExtensionManager`**, ensuring a stable and efficient runtime.
 
-### Using LM Studio
+---
 
-1. Download LM Studio from [lmstudio.ai](https://lmstudio.ai/)
-2. Download a code-focused model (e.g., Code Llama, DeepSeek Coder)
-3. Start the local server in LM Studio
-4. Update extension settings:
-   - API URL: `http://localhost:1234`
-   - Model: (name of your loaded model)
+## ⚙️ Configuration
 
-## Configuration
+Open your VS Code settings and search for "Local LLM Copilot".
 
-Open VSCode settings and search for "Local LLM Copilot" to configure:
+- **Enabled**: Toggle the completion provider on or off.
+- **API URL**: The address of your local LLM server (e.g., `http://localhost:11434`).
+- **Model**: The name of the model you wish to use (e.g., `codellama:7b`).
+- **Max Tokens**: The maximum length of the generated completion.
+- **Temperature**: Control the creativity of the suggestions. A lower value (e.g., `0.2`) produces more deterministic output.
+- **Context Lines**: The number of lines before the cursor to send as context.
+- **Debounce**: The delay in milliseconds before a completion request is sent.
 
-- **Enabled**: Enable/disable the extension
-- **API URL**: Your local LLM server URL
-- **Model**: Model name to use for completions
-- **Max Tokens**: Maximum completion length
-- **Temperature**: Creativity level (0.0 = deterministic, 1.0 = creative)
-- **Context Lines**: How many lines before cursor to include as context
-- **Debounce**: Delay before triggering completion (in milliseconds)
+---
 
-## Usage
+## 📖 Usage
 
-1. Open any supported file (.ts, .js, .py, .java, etc.)
-2. Start typing code
-3. The extension will automatically suggest completions
-4. Press `Tab` to accept a suggestion
-5. Press `Esc` to dismiss suggestions
+1.  Open a supported code file.
+2.  Start typing. The extension will automatically display inline suggestions.
+3.  Press **`Tab`** to accept a suggestion or **`Esc`** to dismiss it.
+4.  Use the `Local LLM Copilot` view in the side panel to easily configure your connection and interact with the LLM via chat.
 
-## Commands
+### Commands
 
-- `Local LLM Copilot: Enable` - Enable the extension
-- `Local LLM Copilot: Disable` - Disable the extension  
-- `Local LLM Copilot: Test Connection` - Test connection to your LLM server
+Access these commands via the VS Code Command Palette (`Ctrl+Shift+P`):
 
-## Troubleshooting
+- `Local LLM Copilot: Enable`
+- `Local LLM Copilot: Disable`
+- `Local LLM Copilot: Test Connection`
 
-### No completions appearing
+---
 
-1. Check that your LLM server is running
-2. Use "Test Connection" command to verify connectivity
-3. Check VSCode output panel for error messages
-4. Ensure the model name matches your server configuration
+## 🐛 Troubleshooting
 
-### Slow completions
+- **No completions appearing?**
+  - Confirm your LLM server is running and accessible.
+  - Run the "Test Connection" command to diagnose connectivity issues.
+- **Slow completions?**
+  - Consider using a smaller model (e.g., `7B` instead of `13B`).
+  - Reduce the context lines setting.
+- **High resource usage?**
+  - Use a smaller model.
+  - Increase the debounce delay to reduce request frequency.
 
-1. Reduce the context lines setting
-2. Lower the max tokens setting
-3. Use a smaller/faster model
-4. Increase debounce delay
+---
 
-### High resource usage
+## 💻 Development
 
-1. Use a smaller model (e.g., 7B instead of 13B)
-2. Increase debounce delay to reduce frequency
-3. Reduce context lines
+- **Clone the repository**.
+- **Install dependencies**: `npm install`.
+- **Run in development mode**: Press `F5` in VS Code.
+- **Run tests**: The project uses **Jest**. Execute `npm test` in the terminal to run the test suite.
 
-## Privacy
-
-This extension processes your code locally using your own LLM server. No code is sent to external services, ensuring complete privacy and security.
-
-## Development
-
-To contribute or modify this extension:
-
-1. Clone this repository
-2. Install dependencies: `npm install`
-3. Open in VSCode and press F5 to run in development mode
-4. Make changes and test in the extension development host
-
-## License
-
-MIT License - see LICENSE file for details.
-
-## Support
-
-If you encounter issues or have feature requests, please file them in the GitHub repository.
+---
